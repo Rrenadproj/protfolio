@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide browser's native password reveal button */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+
+/* 
+  منصة مُلهِم - Design System
+  Professional Arabic-first design with calm, trustworthy colors
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Primary - Deep Teal (Trust & Growth) */
+    --primary: 174 58% 32%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Warm Gold (Achievement & Success) */
+    --secondary: 43 74% 49%;
+    --secondary-foreground: 0 0% 10%;
+    
+    /* Background & Surfaces */
+    --background: 210 20% 98%;
+    --foreground: 220 25% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 15%;
+    
+    /* Muted & Accents */
+    --muted: 210 15% 93%;
+    --muted-foreground: 220 10% 45%;
+    
+    --accent: 174 40% 92%;
+    --accent-foreground: 174 58% 25%;
+    
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 174 58% 32%;
+    
+    --radius: 0.75rem;
+    
+    /* Role Colors */
+    --entrepreneur: 174 58% 32%;
+    --mentor: 262 52% 47%;
+    --investor: 43 74% 49%;
+    
+    /* Sidebar */
+    --sidebar-background: 174 30% 25%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 174 30% 32%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 174 20% 35%;
+    --sidebar-ring: 43 74% 49%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174 58% 32%), hsl(174 58% 42%));
+    --gradient-secondary: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 74% 59%));
+    --gradient-hero: linear-gradient(135deg, hsl(174 30% 15%) 0%, hsl(174 40% 25%) 50%, hsl(262 30% 25%) 100%);
+  }
+
+  .dark {
+    --primary: 174 58% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 43 74% 55%;
+    --secondary-foreground: 0 0% 10%;
+    
+    --background: 220 25% 10%;
+    --foreground: 210 20% 95%;
+    
+    --card: 220 25% 13%;
+    --card-foreground: 210 20% 95%;
+    
+    --popover: 220 25% 13%;
+    --popover-foreground: 210 20% 95%;
+    
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+    
+    --accent: 174 30% 20%;
+    --accent-foreground: 174 58% 65%;
+    
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 174 58% 45%;
+    
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 43 74% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 43 74% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  [dir="ltr"] {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Custom gradient utilities */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Role badge colors */
+  .badge-entrepreneur {
+    @apply bg-primary/10 text-primary border-primary/20;
+  }
+
+  .badge-mentor {
+    background-color: hsl(262 52% 47% / 0.1);
+    color: hsl(262 52% 47%);
+    border-color: hsl(262 52% 47% / 0.2);
+  }
+
+  .badge-investor {
+    @apply bg-secondary/10 text-secondary border-secondary/20;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  .dark .glass {
+    @apply bg-black/40 backdrop-blur-lg border border-white/10;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+}
